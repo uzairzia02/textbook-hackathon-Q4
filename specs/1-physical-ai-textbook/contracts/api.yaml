@@ -1,0 +1,417 @@
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Textbook API
+  version: 1.0.0
+  description: API for user authentication, profile management, and interactive textbook features.
+
+servers:
+  - url: https://your-supabase-url.supabase.co/rest/v1
+    description: Supabase API endpoint
+
+components:
+  schemas:
+    UserRegistration:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: User's email address.
+        password:
+          type: string
+          format: password
+          description: User's password.
+
+    UserLogin:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: User's email address.
+        password:
+          type: string
+          format: password
+          description: User's password.
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unique user ID.
+        email:
+          type: string
+          format: email
+          readOnly: true
+          description: User's email address.
+        name:
+          type: string
+          nullable: true
+          description: User's display name.
+        python_proficiency:
+          type: string
+          enum: [none, basic, intermediate, advanced]
+          nullable: true
+          description: Python proficiency level.
+        ros_proficiency:
+          type: string
+          enum: [none, basic, intermediate, advanced]
+          nullable: true
+          description: ROS proficiency level.
+        linux_proficiency:
+          type: string
+          enum: [none, basic, intermediate, advanced]
+          nullable: true
+          description: Linux proficiency level.
+        gpu_type:
+          type: string
+          nullable: true
+          description: Type of GPU (e.g., RTX 4070 Ti+, cloud-g5.2xlarge, none).
+        ram_gb:
+          type: string
+          nullable: true
+          description: Amount of RAM (e.g., 16GB, 32GB+).
+        os:
+          type: string
+          nullable: true
+          description: Operating System (e.g., Ubuntu 22.04 LTS).
+        edge_device:
+          type: boolean
+          nullable: true
+          description: Has access to Jetson Orin or similar.
+        last_active:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Timestamp of last activity.
+        progress:
+          type: array
+          items:
+            type: object
+            properties:
+              chapter_id: {type: string}
+              completed: {type: boolean}
+              last_read_page: {type: integer}
+          nullable: true
+          description: Array of chapter progress.
+        bookmarks:
+          type: array
+          items:
+            type: object
+            properties:
+              chapter_id: {type: string}
+              section_id: {type: string}
+          nullable: true
+          description: Array of bookmarked content references.
+        notes:
+          type: array
+          items:
+            type: object
+            properties:
+              chapter_id: {type: string}
+              text: {type: string}
+              timestamp: {type: string, format: date-time}
+          nullable: true
+          description: Array of user notes.
+
+    UpdateProgress:
+      type: object
+      required:
+        - chapter_id
+        - completed
+      properties:
+        chapter_id:
+          type: string
+          description: ID of the chapter.
+        completed:
+          type: boolean
+          description: Whether the chapter is completed.
+        last_read_page:
+          type: integer
+          description: Last page read in the chapter.
+
+    Bookmark:
+      type: object
+      required:
+        - chapter_id
+      properties:
+        chapter_id:
+          type: string
+          description: ID of the chapter to bookmark.
+        section_id:
+          type: string
+          nullable: true
+          description: Optional ID of the section within the chapter.
+
+    Note:
+      type: object
+      required:
+        - chapter_id
+        - text
+      properties:
+        chapter_id:
+          type: string
+          description: ID of the chapter the note belongs to.
+        text:
+          type: string
+          description: The content of the note.
+
+    TranslationRequest:
+      type: object
+      required:
+        - text
+        - target_language
+      properties:
+        text:
+          type: string
+          description: The text to be translated.
+        target_language:
+          type: string
+          description: The target language code (e.g., 'ur' for Urdu).
+        source_language:
+          type: string
+          default: "en"
+          description: The source language code.
+
+    TranslationResponse:
+      type: object
+      properties:
+        translated_text:
+          type: string
+          description: The translated text.
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/signup:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+      responses:
+        '201':
+          description: User registered successfully.
+        '400':
+          description: Invalid request.
+
+  /auth/login:
+    post:
+      summary: Log in an existing user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+      responses:
+        '200':
+          description: User logged in successfully.
+        '401':
+          description: Unauthorized.
+
+  /users/{id}/profile:
+    get:
+      summary: Get user profile
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user to retrieve.
+      responses:
+        '200':
+          description: User profile retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '404':
+          description: User not found.
+    put:
+      summary: Update user profile
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user to update.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      responses:
+        '200':
+          description: User profile updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '404':
+          description: User not found.
+
+  /users/{id}/progress:
+    post:
+      summary: Update user progress for a chapter
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProgress'
+      responses:
+        '200':
+          description: Progress updated successfully.
+
+  /users/{id}/bookmarks:
+    post:
+      summary: Add a bookmark
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Bookmark'
+      responses:
+        '200':
+          description: Bookmark added successfully.
+    delete:
+      summary: Remove a bookmark
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Bookmark' # Use the same schema for identification
+      responses:
+        '200':
+          description: Bookmark removed successfully.
+
+  /users/{id}/notes:
+    post:
+      summary: Add a note
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
+      responses:
+        '201':
+          description: Note added successfully.
+    put:
+      summary: Update a note
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note' # Assumes note ID is part of the note object for updates
+      responses:
+        '200':
+          description: Note updated successfully.
+    delete:
+      summary: Delete a note
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: ID of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - chapter_id
+                - note_id # Assuming notes have a unique ID for deletion
+              properties:
+                chapter_id: {type: string}
+                note_id: {type: string}
+      responses:
+        '200':
+          description: Note deleted successfully.
+
+  /translate:
+    post:
+      summary: Translate text content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationRequest'
+      responses:
+        '200':
+          description: Text translated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationResponse'
+        '400':
+          description: Invalid translation request.
+        '500':
+          description: Translation service error.

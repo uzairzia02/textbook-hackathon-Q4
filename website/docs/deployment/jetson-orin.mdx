@@ -1,0 +1,38 @@
+---
+title: Jetson Orin Deployment
+---
+
+# Jetson Orin Deployment Steps
+
+This document outlines the detailed steps for deploying your robotics applications to the NVIDIA Jetson Orin platform.
+
+## Prerequisites
+
+*   NVIDIA Jetson Orin Dev Kit
+*   Ubuntu 20.04/22.04 LTS
+*   ROS 2 Humble/Iron installed
+
+## Deployment Steps
+
+1.  **Prepare the Jetson:** Ensure your Jetson Orin is powered on and connected to the network.
+2.  **SSH Access:** Establish an SSH connection to your Jetson:
+    ```bash
+    ssh username@jetson-ip-address
+    ```
+3.  **Transfer Code:** Use `scp` or `rsync` to transfer your project to the Jetson.
+    ```bash
+    scp -r ~/my_robot_app username@jetson-ip-address:/home/username/
+    ```
+4.  **Install Dependencies:** Install any necessary Python packages or ROS 2 dependencies on the Jetson.
+    ```bash
+    pip install -r requirements.txt
+    ```
+5.  **Run Application:** Execute your robotics application.
+    ```bash
+    ros2 launch my_robot_app robot_launch.py
+    ```
+
+## Troubleshooting
+
+*   **Network Issues:** Verify network connectivity.
+*   **Permissions:** Ensure executable permissions for scripts.

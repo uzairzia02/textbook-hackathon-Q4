@@ -1,0 +1,50 @@
+---
+title: Hardware Requirements
+---
+
+# Detailed Hardware Requirements
+
+This document outlines the recommended hardware configurations for effectively engaging with the Physical AI & Humanoid Robotics Textbook.
+
+## Local Development Setup
+
+### Minimum Requirements
+
+*   **Processor**: Intel Core i5 (8th Gen) / AMD Ryzen 5 (2nd Gen) or equivalent
+*   **RAM**: 8 GB
+*   **Storage**: 256 GB SSD
+*   **GPU**: Integrated (for basic simulation and development)
+*   **Operating System**: Ubuntu 22.04 LTS (recommended), Windows 10/11 with WSL2, macOS
+
+### Recommended Requirements (for ROS 2 and basic Isaac Sim)
+
+*   **Processor**: Intel Core i7 (10th Gen) / AMD Ryzen 7 (3rd Gen) or equivalent
+*   **RAM**: 16 GB
+*   **Storage**: 512 GB NVMe SSD
+*   **GPU**: NVIDIA GeForce RTX 2060 or equivalent (6GB VRAM minimum)
+*   **Operating System**: Ubuntu 22.04 LTS
+
+## Cloud Setup Recommendations
+
+For users without the recommended local hardware, cloud-based solutions are viable.
+
+### NVIDIA Omniverse Cloud / AWS EC2 with GPU
+
+*   **Instance Type**: g5.2xlarge (or similar with NVIDIA GPU)
+*   **vCPUs**: 8
+*   **Memory**: 32 GB
+*   **GPU**: 1x NVIDIA A10G Tensor Core GPU
+*   **Storage**: 100 GB SSD
+*   **Operating System**: Ubuntu 20.04/22.04 LTS (NVIDIA provided AMIs)
+
+## Edge Device (Jetson Orin)
+
+*   **Device**: NVIDIA Jetson Orin Nano / AGX Orin
+*   **Memory**: 8 GB / 32 GB
+*   **Storage**: 64 GB eMMC / 64 GB eMMC (or NVMe SSD via M.2)
+*   **Operating System**: JetPack (Ubuntu based)
+
+## Important Notes
+
+*   **GPU**: Many advanced robotics simulations and AI tasks are highly GPU-dependent. An NVIDIA GPU is strongly recommended for Isaac Sim.
+*   **Operating System**: While Windows and macOS can be used, Ubuntu LTS is the primary development environment for ROS 2.

@@ -1,0 +1,45 @@
+# Generic
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+.env*
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Docker
+*.dockerignore
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
+.terraform.lock.hcl
+
+# Kubernetes/k8s
+*.secret.yaml
+secrets/
+.kube/
+kubeconfig*
+*.key
+*.crt
