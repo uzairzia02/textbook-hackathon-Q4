@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Educational Clarity**: Is the content accessible and technically accurate?
+- [ ] **Practical Applicability**: Are there working examples for the concepts?
+- [ ] **Progressive Learning**: Does the feature build on existing knowledge?
+- [ ] **Modern Best Practices**: Does the implementation follow current industry standards?
+- [ ] **Interactive Documentation**: Does it leverage Docusaurus features for interactivity?
+- [ ] **Code Quality**: Is the code tested, functional, and well-documented?
+- [ ] **Consistency**: Does it maintain a uniform tone, terminology, and formatting?
+- [ ] **Version Control**: Are changes tracked with meaningful commit messages?
 
 ## Project Structure
 

@@ -33,6 +33,10 @@ To get a local copy up and running, follow these steps:
 - `code_examples/`: Contains the code examples for the textbook.
 - `specs/`: Contains the specifications for the project.
 
+## Guiding Principles
+
+This project is guided by a set of core principles outlined in our [Project Constitution](.specify/memory/constitution.md). These principles ensure that the textbook is of high quality, accessible, and provides a valuable learning experience. We encourage all contributors to familiarize themselves with the constitution before getting started.
+
 ## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request.
